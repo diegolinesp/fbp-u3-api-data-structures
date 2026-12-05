@@ -1,2 +1,5 @@
 fastapi==0.165.1
 pytest==9.2.0
+# FastAPI llama a opentelemetry._logs.get_logger() con argumentos posicionales
+# y versiones posteriores de opentelemetry-api los rechazan (TypeError en /docs)
+opentelemetry-api==1.45.2
