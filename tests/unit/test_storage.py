@@ -21,7 +21,7 @@ def test_fichero_inexistente_arranca_vacio(tmp_path):
 
 
 def test_guardar_y_recargar(tmp_path):
-    path = tmp_path / "data.json"
+    path = tmp_path / "data" / "data.json"  # carpeta inexistente: save() debe crearla
     store = Store(path)
     for pid in [50, 30, 70]:
         store.products.insert(pid, Product(id=pid, name=f"Producto {pid}",

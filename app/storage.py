@@ -13,8 +13,7 @@ from app.schemas import OrderOut, Product
 from app.structures.bst import BinarySearchTree
 from app.structures.linked_list import LinkedList
 
-DATA_FILE = Path(__file__).parent / "data.json"
-
+DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "data.json"
 
 class Store:
     def __init__(self, path: Path | None = None):
@@ -34,6 +33,8 @@ class Store:
         """Serializa el almacén completo a JSON."""
         if self.path is None:
             return
+        # data/ no se versiona: en un clon recién hecho no existe
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         data = {
             # Se guarda el contador para no reutilizar el ID de un pedido borrado
             "next_order_id": self._next_order_id,
