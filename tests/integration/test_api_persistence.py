@@ -1,6 +1,6 @@
 import pytest
 
-from storage import Store
+from app.storage import Store
 
 
 @pytest.fixture

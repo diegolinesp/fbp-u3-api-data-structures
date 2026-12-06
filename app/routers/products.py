@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Path
 
-from schemas import Product
-from storage import Store, get_store
-from structures.bst import DuplicateKeyError
+from app.schemas import Product
+from app.storage import Store, get_store
+from app.structures.bst import DuplicateKeyError
 
 router = APIRouter(prefix="/products", tags=["Productos"])
 

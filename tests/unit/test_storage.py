@@ -1,7 +1,7 @@
 from decimal import Decimal
 
-from schemas import OrderItemOut, OrderOut, Product
-from storage import Store
+from app.schemas import OrderItemOut, OrderOut, Product
+from app.storage import Store
 
 
 def make_order(order_id: int) -> OrderOut:

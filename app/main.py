@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from routers import orders, products
+from app.routers import orders, products
 
 app = FastAPI(
     title="Orders API",

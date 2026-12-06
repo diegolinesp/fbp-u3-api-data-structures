@@ -9,9 +9,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from schemas import OrderOut, Product
-from structures.bst import BinarySearchTree
-from structures.linked_list import LinkedList
+from app.schemas import OrderOut, Product
+from app.structures.bst import BinarySearchTree
+from app.structures.linked_list import LinkedList
 
 DATA_FILE = Path(__file__).parent / "data.json"
 

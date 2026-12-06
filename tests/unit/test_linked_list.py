@@ -1,6 +1,6 @@
 import pytest
 
-from structures.linked_list import LinkedList
+from app.structures.linked_list import LinkedList
 
 
 def keys(lista: LinkedList) -> list:

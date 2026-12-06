@@ -1,6 +1,6 @@
 import pytest
 
-from structures.bst import BinarySearchTree, DuplicateKeyError
+from app.structures.bst import BinarySearchTree, DuplicateKeyError
 
 
 def test_arbol_vacio():

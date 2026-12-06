@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from main import app
-from storage import Store, get_store
+from app.main import app
+from app.storage import Store, get_store
 
 
 @pytest.fixture

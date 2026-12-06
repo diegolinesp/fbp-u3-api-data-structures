@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Path, Response
 
-from schemas import OrderIn, OrderItemOut, OrderOut
-from storage import Store, get_store
+from app.schemas import OrderIn, OrderItemOut, OrderOut
+from app.storage import Store, get_store
 
 router = APIRouter(prefix="/orders", tags=["Pedidos"])
 
