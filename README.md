@@ -20,27 +20,29 @@ pip install -r requirements.txt
 
 ## Ejecución
 ```bash
-fastapi dev main.py
+fastapi dev app/main.py
 ```
 - Swagger UI: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
 
-Los datos se guardan en `data.json`, que se crea con la primera escritura y no se versiona.
+Los datos se guardan en `data/data.json`, que se crea con la primera escritura y no se versiona.
 
 ## Estructura
 ```
-├── main.py                 # Crea la app e incluye los routers
-├── routers/
-│   ├── products.py         # Endpoints de productos
-│   └── orders.py           # Endpoints de pedidos
-├── schemas.py              # Modelos Pydantic (validación)
-├── storage.py              # Almacén: BST + lista enlazada + persistencia JSON
-├── structures/
-│   ├── bst.py              # Árbol binario de búsqueda
-│   └── linked_list.py      # Lista enlazada simple
+├── app/
+│   ├── main.py              # Crea la app e incluye los routers
+│   ├── schemas.py           # Modelos Pydantic (validación)
+│   ├── storage.py           # Almacén: BST + lista enlazada + persistencia JSON
+│   ├── routers/
+│   │   ├── products.py      # Endpoints de productos
+│   │   └── orders.py        # Endpoints de pedidos
+│   └── structures/
+│       ├── bst.py           # Árbol binario de búsqueda
+│       └── linked_list.py   # Lista enlazada simple
+├── data/                    # Persistencia JSON (no se versiona)
 ├── tests/
-│   ├── unit/               # Tests de las estructuras y del almacén
-│   └── integration/        # Tests de los endpoints
+│   ├── unit/                # Tests de las estructuras y del almacén
+│   └── integration/         # Tests de los endpoints
 ├── pytest.ini
 └── requirements.txt
 ```
