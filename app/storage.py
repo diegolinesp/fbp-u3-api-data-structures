@@ -6,7 +6,6 @@ No usa locks: los endpoints son async def y estas operaciones no contienen ning�
 await, así que el event loop nunca intercala dos peticiones a mitad de una modificación.
 """
 import json
-from functools import lru_cache
 from pathlib import Path
 
 from app.schemas import OrderOut, Product
@@ -64,6 +63,17 @@ class Store:
         self._next_order_id = data["next_order_id"]
 
 
-@lru_cache  # una única instancia, creada en la primera petición
-def get_store() -> Store:
-    return Store(DATA_FILE)
+_store: Store | None = None
+
+
+async def get_store() -> Store:
+    """Devuelve el almacén compartido y lo crea en la primera petición.
+
+    Es async def y no contiene ningún await, así que se ejecuta en el bucle de
+    eventos de principio a fin: dos peticiones simultáneas no pueden crear dos
+    almacenes. Con def, FastAPI la ejecutaría en un hilo aparte.
+    """
+    global _store
+    if _store is None:
+        _store = Store(DATA_FILE)
+    return _store
