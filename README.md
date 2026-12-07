@@ -52,6 +52,7 @@ Los datos se guardan en `data/data.json`, que se crea con la primera escritura y
 |---|---|---|
 | POST | `/products` | Crea un producto |
 | GET | `/products/{id}` | Obtiene un producto |
+| DELETE | `/products/{id}` | Elimina un producto |
 | POST | `/orders` | Crea un pedido |
 | GET | `/orders` | Lista todos los pedidos |
 | GET | `/orders/{id}` | Obtiene un pedido |
@@ -69,6 +70,9 @@ POST /orders
 Los importes (`price`, `unit_price`, `total`) son `Decimal` y se devuelven como texto
 (`"59.99"`) para no perder precisión.
 
+Cada línea de un pedido guarda una copia del nombre y el precio del producto, así que
+eliminar un producto no altera los pedidos existentes; solo impide usarlo en pedidos nuevos.
+
 ## Códigos de respuesta
 | Código | Significado |
 |---|---|
@@ -80,7 +84,7 @@ Los importes (`price`, `unit_price`, `total`) son `Decimal` y se devuelven como 
 ## Estructuras de datos
 | Operación | Estructura | Coste |
 |---|---|---|
-| Crear / consultar producto | BST: inserción / búsqueda | O(log n) de media; O(n) si el árbol degenera |
+| Crear / consultar / eliminar producto | BST: inserción / búsqueda / eliminación | O(log n) de media; O(n) si el árbol degenera |
 | Crear pedido | Lista: inserción al final (puntero a la cola) | O(1), más la validación de sus productos en el BST |
 | Consultar / actualizar / eliminar pedido | Lista: recorrido | O(n) |
 | Listar pedidos | Lista: recorrido | O(n) |
