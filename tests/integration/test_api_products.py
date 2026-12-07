@@ -31,3 +31,13 @@ def test_producto_inexistente_404(client):
 ])
 def test_producto_invalido_422(client, cambios):
     assert client.post("/products", json={**PRODUCT, **cambios}).status_code == 422
+
+
+def test_eliminar_producto(client):
+    client.post("/products", json=PRODUCT)
+    r = client.delete("/products/50")
+    assert r.status_code == 204
+    assert r.content == b""
+    assert client.get("/products/50").status_code == 404
+    # Ya no existe: un segundo borrado da 404
+    assert client.delete("/products/50").status_code == 404

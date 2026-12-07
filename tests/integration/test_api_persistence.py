@@ -26,3 +26,6 @@ def test_cada_endpoint_de_escritura_guarda_en_disco(client, store):
 
     client.delete("/orders/1")
     assert len(recargar().orders) == 0
+    
+    client.delete("/products/1")
+    assert recargar().products.search(1) is None

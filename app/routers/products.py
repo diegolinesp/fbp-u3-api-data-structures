@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Path
+from fastapi import APIRouter, Depends, HTTPException, Path, Response
 
 from app.schemas import Product
 from app.storage import Store, get_store
@@ -26,3 +26,13 @@ async def get_product(product_id: int = Path(..., ge=1),
     if product is None:
         raise HTTPException(status_code=404, detail=f"Producto {product_id} no encontrado")
     return product
+
+
+@router.delete("/{product_id}", status_code=204, summary="Elimina un producto")
+async def delete_product(product_id: int = Path(..., ge=1),
+                         store: Store = Depends(get_store)):
+    # Los pedidos guardan una copia del producto, así que borrarlo no los altera
+    if not store.products.remove(product_id):
+        raise HTTPException(status_code=404, detail=f"Producto {product_id} no encontrado")
+    store.save()
+    return Response(status_code=204)

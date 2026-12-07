@@ -83,3 +83,12 @@ def test_eliminar_pedido(client):
     assert client.delete("/orders/1").status_code == 404
     # El ID borrado no se reutiliza
     assert crear_pedido(client, [{"product_id": 50, "quantity": 1}]).json()["id"] == 2
+
+
+def test_eliminar_producto_no_altera_los_pedidos(client):
+    pedido = crear_pedido(client, [{"product_id": 50, "quantity": 2}]).json()
+    assert client.delete("/products/50").status_code == 204
+    # El pedido conserva su copia del producto (nombre y precio)
+    assert client.get(f"/orders/{pedido['id']}").json() == pedido
+    # Pero ya no se pueden hacer pedidos nuevos con él
+    assert crear_pedido(client, [{"product_id": 50, "quantity": 1}]).status_code == 404
