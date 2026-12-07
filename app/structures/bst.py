@@ -56,6 +56,39 @@ class BinarySearchTree:
                 return current.value
             current = current.left if key < current.key else current.right
         return None
+    
+    def remove(self, key: Any) -> bool:
+        """Elimina key del árbol. Devuelve False si no existe."""
+        parent = None
+        current = self._root
+        while current is not None and key != current.key:
+            parent = current
+            current = current.left if key < current.key else current.right
+        if current is None:
+            return False
+
+        # Dos hijos: se copia en este nodo su sucesor in-order (el mínimo del
+        # subárbol derecho) y se pasa a borrar el sucesor, que tiene como mucho
+        # un hijo (el derecho)
+        if current.left is not None and current.right is not None:
+            successor_parent = current
+            successor = current.right
+            while successor.left is not None:
+                successor_parent = successor
+                successor = successor.left
+            current.key, current.value = successor.key, successor.value
+            parent, current = successor_parent, successor
+
+        # Ahora current tiene como mucho un hijo: ese hijo ocupa su lugar
+        child = current.left if current.left is not None else current.right
+        if parent is None:
+            self._root = child
+        elif parent.left is current:
+            parent.left = child
+        else:
+            parent.right = child
+        self._size -= 1
+        return True
 
     def preorder(self) -> Iterator[tuple[Any, Any]]:
         """Recorre nodo -> izquierdo -> derecho y devuelve pares (clave, valor).
